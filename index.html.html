@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HabitX</title>
+
+<link href="https://fonts.googleapis.com/css?family=Share+Tech+Mono" rel="stylesheet">
+
+<style>
+*{ box-sizing:border-box; }
+
+/* ===== BACKGROUND ===== */
+body{
+  margin:0;
+  font-family:'Share Tech Mono', monospace;
+  min-height:100vh;
+  background:
+    linear-gradient(90deg, rgba(76,175,80,0.1) 1px, transparent 1px),
+    linear-gradient(rgba(76,175,80,0.1) 1px, transparent 1px);
+  background-size:30px 30px;
+  background-color:#fffefe;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#1b5e20;
+}
+
+/* ===== CARD ===== */
+.intro-card{
+  width:92%;
+  max-width:820px;
+  background:white;
+  border:2px solid #4CAF50;
+  border-radius:16px;
+  padding:28px;
+  text-align:center;
+  box-shadow:0 18px 45px rgba(0,0,0,0.2);
+}
+
+h1{
+  margin:0;
+  font-size:34px;
+  color:#2e7d32;
+  letter-spacing:3px;
+}
+
+.subtitle{
+  margin-top:8px;
+  color:#4CAF50;
+  font-size:13px;
+}
+
+.intro-text{
+  font-size:15px;
+  line-height:1.7;
+  margin-top:20px;
+  text-align:left;
+}
+
+.divider{
+  width:75%;
+  margin:18px auto;
+  border-top:1px dashed #4CAF50;
+}
+
+/* ===== ANIMATED BUTTON (Same Style Improved) ===== */
+.voltage-button{
+  position:relative;
+  display:inline-block;
+  margin-top:30px;
+  cursor:pointer;
+}
+
+.voltage-button a{
+  text-decoration:none;
+}
+
+.voltage-button button{
+  color:#2e7d32;
+  background:white;
+  padding:1.4rem 4.5rem 1.6rem;
+  border-radius:5rem;
+  border:4px solid #2e7d32;
+  font-size:1.3rem;
+  letter-spacing:0.12em;
+  cursor:pointer;
+  transition:background 0.3s, transform 0.2s;
+}
+
+.voltage-button button:hover{
+  background:#2e7d32;
+  color:white;
+  transform:scale(1.05);
+}
+
+.voltage-button svg{
+  position:absolute;
+  inset:-12px;
+  width:calc(100% + 24px);
+  height:calc(100% + 24px);
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 0.4s;
+}
+
+.voltage-button:hover svg,
+.voltage-button:hover .dots{
+  opacity:1;
+}
+
+.voltage-button path{
+  fill:transparent;
+  stroke-dasharray:100;
+  filter:url(#glow);
+}
+
+.line-1{
+  stroke:#a5d6a7;
+  animation:spark-1 3s linear infinite;
+}
+.line-2{
+  stroke:#66bb6a;
+  animation:spark-2 3s linear infinite;
+}
+
+/* DOTS */
+.dots{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  pointer-events:none;
+}
+
+.dot{
+  width:10px;
+  height:10px;
+  background:#4CAF50;
+  border-radius:50%;
+  position:absolute;
+  opacity:0;
+}
+.dot-1{ top:0; left:20%; animation:fly-up 3s linear infinite; }
+.dot-2{ top:0; left:55%; animation:fly-up 3s linear infinite 0.5s; }
+.dot-3{ top:0; left:80%; animation:fly-up 3s linear infinite 1s; }
+.dot-4{ bottom:0; left:30%; animation:fly-down 3s linear infinite 1.5s; }
+.dot-5{ bottom:0; left:65%; animation:fly-down 3s linear infinite 2s; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes spark-1{ to{ stroke-dashoffset:-1000; } }
+@keyframes spark-2{ to{ stroke-dashoffset:-500; } }
+
+@keyframes fly-up{
+  0%{opacity:0;transform:translateY(0) scale(0.2);}
+  5%{opacity:1;transform:translateY(-20px) scale(0.4);}
+  100%{opacity:0;transform:translateY(-40px) scale(0.2);}
+}
+@keyframes fly-down{
+  0%{opacity:0;transform:translateY(0) scale(0.2);}
+  5%{opacity:1;transform:translateY(20px) scale(0.4);}
+  100%{opacity:0;transform:translateY(40px) scale(0.2);}
+}
+
+/* MOBILE */
+@media(max-width:600px){
+  h1{ font-size:26px; }
+  .intro-text{ font-size:14px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro-card">
+  <h1>🌟 HabitX</h1>
+  <div class="subtitle">Your Personal Habit & Life Growth Companion</div>
+
+  <div class="intro-text">
+    HabitX is a powerful app designed to help you build better habits, stay consistent, and improve your life every day 🚀
+
+    <div class="divider"></div>
+
+    💡 What HabitX Does<br><br>
+
+    📌 Track your daily habits<br>
+    📅 Stay consistent with calendar tracking<br>
+    📊 Visualize your progress<br>
+    ⏰ Get reminders so you never forget<br>
+    💰 Manage your money and expenses<br>
+    📥 Download your transaction history<br>
+    🤖 Ask anything with your personal Habit AI
+
+    <div class="divider"></div>
+
+    💥 Don’t forget why you started
+
+    <div class="divider"></div>
+
+    🚀 Final Message<br><br>
+
+    ✨ Your future is built by what you do today<br>
+    👉 Start now. Stay consistent. Improve your life with HabitX 💯
+  </div>
+
+  <!-- DOWNLOAD BUTTON -->
+  <div class="voltage-button">
+    <a href="habitx.apk" download>
+      <button>DOWNLOAD APP</button>
+
+      <svg viewBox="0 0 234.6 61.3" preserveAspectRatio="none">
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="2" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <path class="line-1" d="M0 30 H234"/>
+        <path class="line-2" d="M0 35 H234"/>
+      </svg>
+
+      <div class="dots">
+        <div class="dot dot-1"></div>
+        <div class="dot dot-2"></div>
+        <div class="dot dot-3"></div>
+        <div class="dot dot-4"></div>
+        <div class="dot dot-5"></div>
+      </div>
+    </a>
+  </div>
+
+</div>
+
+</body>
+</html>
